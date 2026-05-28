@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "artfical-cipher"
+version = "4.0.0"
+description = "Multi-key authenticated encryption with 4-layer cascade"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Artfical DT"},
+]
+dependencies = [
+    "argon2-cffi>=23.1.0",
+    "pycryptodome>=3.20.0",
+    "blake3>=0.4.1",
+]
+
+[project.scripts]
+artfical-cipher = "artfical_cipher.cli:main"
+artfical-cipher-gui = "artfical_cipher.gui:main"
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests that run Argon2id and are slow (deselect with '-m not slow')",
+]
